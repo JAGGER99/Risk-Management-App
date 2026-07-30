@@ -22,7 +22,9 @@ export default function HistoryPage({
   onSelectProjectReference,
   onSelectSnapshotId,
   isLoading,
-  errorMessage
+  errorMessage,
+  deletingSnapshotId,
+  onDeleteSnapshot
 }) {
   const projectOptions = Array.from(
     new Set(savedAssessments.map((snapshot) => snapshot.projectReference)),
@@ -94,6 +96,35 @@ export default function HistoryPage({
             <p className="dashboard-history-note">
               Viewing a saved dashboard snapshot from the selected date.
             </p>
+
+            <div className="dashboard-history-snapshot-list">
+              {projectSnapshots.map((snapshot) => (
+                <div
+                  key={snapshot.snapshotId}
+                  className={`dashboard-history-snapshot-item ${
+                    snapshot.snapshotId === selectedSnapshotId ? "selected" : ""
+                  }`}
+                >
+                  <button
+                    type="button"
+                    className="dashboard-history-snapshot-button"
+                    onClick={() => onSelectSnapshotId(snapshot.snapshotId)}
+                  >
+                    <span>{snapshot.snapshotDate}</span>
+                    <span>{snapshot.projectReference}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    className="secondary-button danger-button"
+                    onClick={() => onDeleteSnapshot(snapshot.snapshotId)}
+                    disabled={deletingSnapshotId === snapshot.snapshotId}
+                  >
+                    {deletingSnapshotId === snapshot.snapshotId ? "Deleting..." : "Delete"}
+                  </button>
+                </div>
+              ))}
+            </div>
           </section>
 
           <RiskSummaryReport assessment={assessment} />

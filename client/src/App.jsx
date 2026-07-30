@@ -1,5 +1,9 @@
 import React, { useEffect, useState } from "react";
-import { createHistorySnapshot, fetchHistorySnapshots } from "./api/history";
+import {
+  createHistorySnapshot,
+  deleteHistorySnapshot,
+  fetchHistorySnapshots
+} from "./api/history";
 import {
   cloneAssessment,
   createAssessmentSnapshot,
@@ -75,6 +79,7 @@ export default function App() {
   const [historyError, setHistoryError] = useState("");
   const [saveStatus, setSaveStatus] = useState("idle");
   const [saveError, setSaveError] = useState("");
+  const [deletingSnapshotId, setDeletingSnapshotId] = useState("");
 
   function getSnapshotsForProject(projectReference) {
     return sortSnapshotsByDate(
@@ -246,6 +251,36 @@ export default function App() {
     return null;
   }
 
+  async function handleDeleteSnapshot(snapshotId) {
+    setDeletingSnapshotId(snapshotId);
+    setHistoryError("");
+
+    try {
+      await deleteHistorySnapshot(snapshotId);
+
+      const nextSnapshots = sortSnapshotsByDate(
+        savedAssessments.filter((snapshot) => snapshot.snapshotId !== snapshotId),
+      );
+      const deletedSnapshot = savedAssessments.find(
+        (snapshot) => snapshot.snapshotId === snapshotId,
+      );
+      const nextSelection = resolveHistorySelection(
+        nextSnapshots,
+        deletedSnapshot?.projectReference || selectedProjectReference,
+        selectedSnapshotId === snapshotId ? "" : selectedSnapshotId,
+      );
+
+      setSavedAssessments(nextSnapshots);
+      setSelectedProjectReference(nextSelection.projectReference);
+      setSelectedSnapshotId(nextSelection.snapshotId);
+      setHistoryStatus("ready");
+    } catch (error) {
+      setHistoryError(error.message || "Unable to delete dashboard snapshot.");
+    } finally {
+      setDeletingSnapshotId("");
+    }
+  }
+
   let page = (
     <QuestionnairePage
       assessment={assessment}
@@ -291,6 +326,8 @@ export default function App() {
         onSelectSnapshotId={setSelectedSnapshotId}
         isLoading={historyStatus === "loading"}
         errorMessage={historyError}
+        deletingSnapshotId={deletingSnapshotId}
+        onDeleteSnapshot={handleDeleteSnapshot}
       />
     );
   }

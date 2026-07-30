@@ -28,4 +28,15 @@ router.post("/", (req, res) => {
   res.status(201).json({ data: snapshot });
 });
 
+router.delete("/:snapshotId", (req, res) => {
+  const deletedSnapshot = dashboardSnapshotRepository.delete(req.params.snapshotId);
+
+  if (!deletedSnapshot) {
+    res.status(404).json({ error: "Dashboard snapshot not found" });
+    return;
+  }
+
+  res.json({ data: deletedSnapshot });
+});
+
 export default router;

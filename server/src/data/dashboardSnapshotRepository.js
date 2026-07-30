@@ -53,6 +53,11 @@ const getSnapshotByIdStatement = dashboardDatabase.prepare(`
   WHERE snapshot_id = ?
 `);
 
+const deleteSnapshotStatement = dashboardDatabase.prepare(`
+  DELETE FROM dashboard_snapshots
+  WHERE snapshot_id = ?
+`);
+
 const insertSnapshotStatement = dashboardDatabase.prepare(`
   INSERT INTO dashboard_snapshots (
     snapshot_id,
@@ -71,6 +76,17 @@ export const dashboardSnapshotRepository = {
   getById(snapshotId) {
     const row = getSnapshotByIdStatement.get(snapshotId);
     return row ? toSnapshot(row) : null;
+  },
+
+  delete(snapshotId) {
+    const snapshot = this.getById(snapshotId);
+
+    if (!snapshot) {
+      return null;
+    }
+
+    deleteSnapshotStatement.run(snapshotId);
+    return snapshot;
   },
 
   create(input) {

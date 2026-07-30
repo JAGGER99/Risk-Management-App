@@ -26,3 +26,11 @@ export async function createHistorySnapshot(snapshot) {
 
   return parseApiResponse(response);
 }
+
+export async function deleteHistorySnapshot(snapshotId) {
+  const response = await fetch(`${API_BASE_URL}/api/history/${snapshotId}`, {
+    method: "DELETE"
+  });
+
+  return parseApiResponse(response);
+}
