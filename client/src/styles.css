@@ -740,7 +740,7 @@ td {
 }
 
 .risk-matrix-top-axis {
-  grid-column: 2;
+  grid-column: 3;
   grid-row: 1;
   justify-self: center;
   align-self: end;
@@ -757,12 +757,12 @@ td {
 
 .risk-matrix-layout {
   display: grid;
-  grid-template-columns: 52px minmax(0, 460px) 172px;
-  grid-template-rows: auto auto 52px;
+  grid-template-columns: 40px 28px minmax(0, 460px) 172px;
+  grid-template-rows: auto 28px auto 52px;
   column-gap: 12px;
   row-gap: 10px;
   align-items: start;
-  width: min(100%, 684px);
+  width: min(100%, 712px);
 }
 
 .risk-matrix-layout-spacer {
@@ -773,16 +773,42 @@ td {
   display: grid;
   place-items: center;
   grid-column: 1;
-  grid-row: 2;
+  grid-row: 3;
   align-self: center;
   writing-mode: vertical-rl;
   transform: rotate(180deg);
   font-weight: 700;
 }
 
-.risk-matrix-grid {
+.risk-matrix-left-scale {
   grid-column: 2;
+  grid-row: 3;
+  display: grid;
+  grid-template-rows: repeat(5, 1fr);
+  align-items: center;
+  justify-items: center;
+  align-self: stretch;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: #101820;
+}
+
+.risk-matrix-top-scale {
+  grid-column: 3;
   grid-row: 2;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: center;
+  justify-items: center;
+  width: 100%;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: #101820;
+}
+
+.risk-matrix-grid {
+  grid-column: 3;
+  grid-row: 3;
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   border: 2px solid #101820;
@@ -874,8 +900,8 @@ td {
 }
 
 .risk-matrix-bottom-axis {
-  grid-column: 2;
-  grid-row: 3;
+  grid-column: 3;
+  grid-row: 4;
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 0;
@@ -901,8 +927,8 @@ td {
 }
 
 .risk-matrix-percentages {
-  grid-column: 3;
-  grid-row: 2;
+  grid-column: 4;
+  grid-row: 3;
   display: grid;
   grid-template-rows: repeat(5, 1fr);
   align-items: center;
@@ -917,8 +943,8 @@ td {
 }
 
 .risk-matrix-percentages-spacer {
-  grid-column: 3;
-  grid-row: 3;
+  grid-column: 4;
+  grid-row: 4;
   min-height: 52px;
 }
 
@@ -1300,7 +1326,7 @@ td {
 
   .risk-matrix-layout {
     grid-template-columns: 1fr;
-    grid-template-rows: auto auto auto auto auto;
+    grid-template-rows: auto auto auto auto auto auto auto;
     row-gap: 8px;
     width: 100%;
   }
@@ -1314,10 +1340,12 @@ td {
   }
 
   .risk-matrix-top-axis,
+  .risk-matrix-top-scale,
   .risk-matrix-grid,
   .risk-matrix-bottom-axis,
   .risk-matrix-percentages,
-  .risk-matrix-percentages-spacer {
+  .risk-matrix-percentages-spacer,
+  .risk-matrix-left-scale {
     grid-column: 1;
   }
 
@@ -1325,17 +1353,28 @@ td {
     grid-row: 1;
   }
 
-  .risk-matrix-grid {
+  .risk-matrix-top-scale {
     grid-row: 3;
+  }
+
+  .risk-matrix-grid {
+    grid-row: 4;
     max-width: 100%;
   }
 
   .risk-matrix-bottom-axis {
-    grid-row: 4;
+    grid-row: 5;
+  }
+
+  .risk-matrix-left-scale {
+    grid-row: 6;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: none;
+    justify-items: center;
   }
 
   .risk-matrix-percentages {
-    grid-row: 5;
+    grid-row: 7;
     grid-template-columns: repeat(5, 1fr);
     grid-template-rows: none;
     justify-items: center;

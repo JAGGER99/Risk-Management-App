@@ -34,6 +34,9 @@ export default function HistoryPage({
       (snapshot) => snapshot.projectReference === selectedProjectReference,
     ),
   );
+  const filteredSnapshots = projectSnapshots.filter(
+    (snapshot) => snapshot.snapshotId === selectedSnapshotId,
+  );
 
   return (
     <div className="page">
@@ -98,7 +101,7 @@ export default function HistoryPage({
             </p>
 
             <div className="dashboard-history-snapshot-list">
-              {projectSnapshots.map((snapshot) => (
+              {filteredSnapshots.map((snapshot) => (
                 <div
                   key={snapshot.snapshotId}
                   className={`dashboard-history-snapshot-item ${

@@ -51,10 +51,25 @@ export default function RiskMatrix({ matrixColors, mitigationSteps }) {
       <div className="risk-matrix-chart">
         <div className="risk-matrix-layout">
           <div className="risk-matrix-layout-spacer" />
+          <div className="risk-matrix-layout-spacer" />
           <div className="risk-matrix-top-axis">Consequence (Cr)</div>
           <div className="risk-matrix-layout-spacer" />
 
+          <div className="risk-matrix-layout-spacer" />
+          <div className="risk-matrix-layout-spacer" />
+          <div className="risk-matrix-top-scale">
+            {[1, 2, 3, 4, 5].map((value) => (
+              <span key={value}>{value}</span>
+            ))}
+          </div>
+          <div className="risk-matrix-layout-spacer" />
+
           <div className="risk-matrix-side-axis">Likelihood (Pr)</div>
+          <div className="risk-matrix-left-scale">
+            {[5, 4, 3, 2, 1].map((value) => (
+              <span key={value}>{value}</span>
+            ))}
+          </div>
 
           <div className="risk-matrix-grid">
             {matrixColors.map((row, rowIndex) =>
@@ -94,6 +109,7 @@ export default function RiskMatrix({ matrixColors, mitigationSteps }) {
             ))}
           </div>
 
+          <div className="risk-matrix-layout-spacer" />
           <div className="risk-matrix-layout-spacer" />
           <div className="risk-matrix-bottom-axis">
             {consequenceLabels.map((label) => (
